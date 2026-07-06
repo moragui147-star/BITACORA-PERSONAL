@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bitácora">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2E3F2A">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAE+klEQVR4nO3dP5LURhjGYQ3lI/gUBKQON3RMwA3sK/gQXMG+gQPHDjd0ugGn8B1wYEQNy/zRSC1199vPE1EF7KqGHx+fNL3LaWrEu6e3n2tfA+u9PH861b6GaZqmahch4Gy1Aj/0k4p4TEfGvfsnEjHn9o57tw8uZG7ZK+ziH1TIPKJ02G9KfjAx86jSzRT52yFkSigxrTdPaDFTSomWNgUtZkrb2tSqES9kjrBmBXl4QouZo6xp7aGgxczRHm1ucdBippZH2iv6HBpqWxS06UxtSxu8G7SYacWSFm8GLWZac69JOzRRrgZtOtOqW21eDFrMtO5ao1YOonwXtOlMLy61akIT5ZugTWd687pZE5oogibK16CtG/TqvF0TmiiCJsqbabJu0L+5YROaKIImiqCJckrcn5///Kv2JXTj6cP72pdQVFTQQl4vJeyYlUPM26S8fhFBp/xh1JbwOnYfdMIfQkt6fz27Drr3F79VPb+uXQcNr3UbdM9TpAe9vr7dBg2XCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJooP9S+gKOlfDHoI3o9CrqGCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vp2HjqbCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vp2HjqbCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vru+Ty0t+3vM6GJImiiCJoogibKcDeFbqyyDRf06P7549e7v+anX34/4Er2cXr39PZz7YtYw6RdbknE1/z2978Fr2R/JnSoLRGf+/jzj19/3EPcbgoDlYr5tfO4W2VCB9kr5HNz1K1OaxM6xBExn2t1Wgs6wNExz1qMWtCdqxXzrLWoBd2x2jHPWopa0J1qJeZZK1ELmiiC7lBr03nWwpQWdGdajXlWO2pvrAzq0gGk1v+yLCHowdw6STf/XM9hO23XkS2hrTkS2uMpPTv0ANaeb+7xXLSgiSLoTqz953/rlF37+2s97RA0UQQdrNQO3NMuLWiiCJoogiaKoIki6GCl3sLu6a1wQRNF0J1Y++hs63Rd+/ud5YACBD2AtVO2p9151u3x0WlyhHSNJavL1s9R87sqOeA/mDlWX7HSoKcP74ec0iUkxHtJ9zt0z/9N2xqtHxSq/U0cuw96mkTditoxT1NI0NM0XtRcdpqmaer5Scclo+zVLe3BLUznl+dPp65vCq8ZaVrX/sYu09RGzLOYlWNUtWOq/flfE3SAWlG1FvM0fQn65fnTqfaFsM3RcbUW89xw5A49qjmyPffq1kJ+zcoRaK/oWo95mr48tpulPb7jf1smdg8Rn6/MVo4BnEe5JO4eIr5G0IPpOdYlvtmhPe2gN6+bdVNIlO+CNqXpxaVWTWiiXAzalKZ11xq9OqFFTatutWnlIMrNoE1pWnOvybsTWtS0YkmLi1YOUVPb0gbt0ERZHLQpTS2PtPfQhBY1R3u0uYdXDlFzlDWtbYrTFwSwhy1Dc9NNoWlNaVub2vyUQ9SUUqKlojFaQVij5FAs+hzatOZRpZvZLUDTmlv2Gn67T1Rhc27vf8UPXRHEPaYjV9FqO6+4s9W6n2rmJk7gfWvlgcB/3LWGUe1sJCkAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAE+klEQVR4nO3dP5LURhjGYQ3lI/gUBKQON3RMwA3sK/gQXMG+gQPHDjd0ugGn8B1wYEQNy/zRSC1199vPE1EF7KqGHx+fNL3LaWrEu6e3n2tfA+u9PH861b6GaZqmahch4Gy1Aj/0k4p4TEfGvfsnEjHn9o57tw8uZG7ZK+ziH1TIPKJ02G9KfjAx86jSzRT52yFkSigxrTdPaDFTSomWNgUtZkrb2tSqES9kjrBmBXl4QouZo6xp7aGgxczRHm1ucdBippZH2iv6HBpqWxS06UxtSxu8G7SYacWSFm8GLWZac69JOzRRrgZtOtOqW21eDFrMtO5ao1YOonwXtOlMLy61akIT5ZugTWd687pZE5oogibK16CtG/TqvF0TmiiCJsqbabJu0L+5YROaKIImiqCJckrcn5///Kv2JXTj6cP72pdQVFTQQl4vJeyYlUPM26S8fhFBp/xh1JbwOnYfdMIfQkt6fz27Drr3F79VPb+uXQcNr3UbdM9TpAe9vr7dBg2XCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJooP9S+gKOlfDHoI3o9CrqGCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vp2HjqbCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vp2HjqbCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vru+Ty0t+3vM6GJImiiCJoogibKcDeFbqyyDRf06P7549e7v+anX34/4Er2cXr39PZz7YtYw6RdbknE1/z2978Fr2R/JnSoLRGf+/jzj19/3EPcbgoDlYr5tfO4W2VCB9kr5HNz1K1OaxM6xBExn2t1Wgs6wNExz1qMWtCdqxXzrLWoBd2x2jHPWopa0J1qJeZZK1ELmiiC7lBr03nWwpQWdGdajXlWO2pvrAzq0gGk1v+yLCHowdw6STf/XM9hO23XkS2hrTkS2uMpPTv0ANaeb+7xXLSgiSLoTqz953/rlF37+2s97RA0UQQdrNQO3NMuLWiiCJoogiaKoIki6GCl3sLu6a1wQRNF0J1Y++hs63Rd+/ud5YACBD2AtVO2p9151u3x0WlyhHSNJavL1s9R87sqOeA/mDlWX7HSoKcP74ec0iUkxHtJ9zt0z/9N2xqtHxSq/U0cuw96mkTditoxT1NI0NM0XtRcdpqmaer5Scclo+zVLe3BLUznl+dPp65vCq8ZaVrX/sYu09RGzLOYlWNUtWOq/flfE3SAWlG1FvM0fQn65fnTqfaFsM3RcbUW89xw5A49qjmyPffq1kJ+zcoRaK/oWo95mr48tpulPb7jf1smdg8Rn6/MVo4BnEe5JO4eIr5G0IPpOdYlvtmhPe2gN6+bdVNIlO+CNqXpxaVWTWiiXAzalKZ11xq9OqFFTatutWnlIMrNoE1pWnOvybsTWtS0YkmLi1YOUVPb0gbt0ERZHLQpTS2PtPfQhBY1R3u0uYdXDlFzlDWtbYrTFwSwhy1Dc9NNoWlNaVub2vyUQ9SUUqKlojFaQVij5FAs+hzatOZRpZvZLUDTmlv2Gn67T1Rhc27vf8UPXRHEPaYjV9FqO6+4s9W6n2rmJk7gfWvlgcB/3LWGUe1sJCkAAAAASUVORK5CYII=">
+<title>Bitácora Personal</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  :root{
+    --paper:#F6F4EE;
+    --paper-raised:#FFFFFF;
+    --ink:#22281F;
+    --ink-soft:#5B6156;
+    --line:#DCD8CB;
+    --green:#43593E;
+    --green-deep:#2E3F2A;
+    --gold:#B8863E;
+    --danger:#A34632;
+    --shadow: 0 1px 2px rgba(34,40,31,0.06), 0 6px 16px rgba(34,40,31,0.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:48px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+
+  header.top{
+    padding:28px 18px 20px;
+    background:var(--green-deep);
+    color:#EFEAD9;
+    position:relative;
+    overflow:hidden;
+  }
+  header.top::after{
+    content:"";
+    position:absolute; right:-40px; top:-40px;
+    width:160px; height:160px; border-radius:50%;
+    background:radial-gradient(circle, rgba(184,134,62,0.35), transparent 70%);
+  }
+  .brand-row{max-width:640px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:24px; font-weight:700; margin:0;
+    letter-spacing:-0.01em;
+  }
+  .tag{font-size:12.5px;color:#C9C2A8;margin-top:4px;font-weight:500;}
+  .day-badge{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px; font-weight:600;
+    background:rgba(239,234,217,0.12);
+    border:1px solid rgba(239,234,217,0.25);
+    padding:6px 10px; border-radius:20px;
+    white-space:nowrap;
+  }
+
+  .card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px;
+    margin-top:16px;
+    box-shadow:var(--shadow);
+  }
+  .card h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px; margin:0 0 14px; font-weight:600;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h2 .num{
+    background:var(--green); color:#fff; width:20px;height:20px;border-radius:6px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;
+  }
+
+  label{
+    display:block; font-size:12px; font-weight:600; color:var(--ink-soft);
+    margin:12px 0 6px; text-transform:uppercase; letter-spacing:0.03em;
+  }
+  label:first-of-type{margin-top:0;}
+  input[type=text], input[type=date], textarea, select{
+    width:100%; padding:11px 12px; border-radius:9px;
+    border:1px solid var(--line); background:#FBFAF6;
+    font-family:'Inter',sans-serif; font-size:15px; color:var(--ink);
+    -webkit-appearance:none; appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%235B6156'><path d='M5 7l5 5 5-5z'/></svg>");
+    background-repeat:no-repeat; background-position:right 12px center;
+    padding-right:34px;
+  }
+  input:focus, textarea:focus, select:focus{outline:2px solid var(--green); outline-offset:1px;}
+  textarea{resize:vertical; min-height:90px; line-height:1.4;}
+
+  .seg{display:flex; gap:8px;}
+  .seg button{
+    flex:1; padding:11px; border-radius:9px; border:1px solid var(--line);
+    background:#FBFAF6; font-family:'Inter',sans-serif; font-weight:600; font-size:14px;
+    color:var(--ink-soft); cursor:pointer;
+  }
+  .seg button.active{ background:var(--green); border-color:var(--green); color:#fff; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Inter',sans-serif; font-weight:600; font-size:14.5px;
+    padding:12px 18px; border-radius:10px; border:none; cursor:pointer;
+    width:100%; margin-top:16px;
+  }
+  .btn-primary{background:var(--green); color:#fff;}
+  .btn-primary:active{background:var(--green-deep);}
+  .btn-gold{background:var(--gold); color:#fff;}
+  .btn-ghost{background:transparent; color:var(--ink-soft); border:1px solid var(--line); width:auto; padding:8px 14px; margin-top:0; font-size:13px;}
+  .btn-danger-ghost{background:transparent;color:var(--danger);border:1px solid #E4C9C0;width:auto;padding:6px 10px;margin-top:0;font-size:12.5px;border-radius:8px;}
+
+  .photo-row{display:flex; align-items:center; gap:10px; margin-top:6px;}
+  .photo-btn{
+    flex:1; border:1px dashed var(--line); border-radius:10px; padding:14px;
+    text-align:center; font-size:13px; color:var(--ink-soft); cursor:pointer;
+    background:#FBFAF6;
+  }
+  .photo-preview{
+    width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid var(--line);flex-shrink:0;
+  }
+  .photo-clear{font-size:12px;color:var(--danger);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;}
+  .photo-pending{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .photo-pending-item{position:relative; width:56px; height:56px;}
+  .photo-pending-item img{width:100%;height:100%;border-radius:8px;object-fit:cover;border:1px solid var(--line);}
+  .photo-pending-item button{
+    position:absolute; top:-6px; right:-6px; width:20px; height:20px; border-radius:50%;
+    background:var(--danger); color:#fff; border:2px solid var(--paper-raised); font-size:12px;
+    line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0;
+  }
+
+  .settings-summary{font-size:13px; color:var(--ink-soft); line-height:1.5;}
+  .settings-summary b{color:var(--ink);}
+
+  .entries{margin-top:16px;}
+  .month-nav{display:flex;align-items:center;justify-content:space-between;margin-top:22px;}
+  .month-nav h2{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin:0;}
+  .month-nav-btns{display:flex;gap:6px;}
+  .month-nav-btns button{
+    background:var(--paper-raised); border:1px solid var(--line); width:32px;height:32px;border-radius:8px;
+    font-size:15px; cursor:pointer; color:var(--ink);
+  }
+
+  .entry{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:12px;
+    padding:13px 14px; margin-top:10px; box-shadow:var(--shadow);
+  }
+  .entry-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .entry-tags{display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
+  .entry-date{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13.5px;
+    color:var(--green-deep); background:#EAF0E5; padding:3px 9px; border-radius:7px;
+    white-space:nowrap;
+  }
+  .entry-lugar{
+    font-size:11.5px; font-weight:700; color:var(--gold); background:#F5EAD9;
+    padding:3px 8px; border-radius:7px; text-transform:uppercase; letter-spacing:0.02em;
+  }
+  .entry-body{display:flex; gap:10px; margin-top:8px; align-items:flex-start;}
+  .entry-desc{font-size:14.5px; line-height:1.45; color:var(--ink); flex:1; white-space:pre-wrap;}
+  .entry-thumb-wrap{position:relative; flex-shrink:0;}
+  .entry-thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;border:1px solid var(--line);}
+  .entry-thumb-count{
+    position:absolute; bottom:-5px; right:-5px; background:var(--gold); color:#fff;
+    font-size:10px; font-weight:700; border-radius:8px; padding:1px 5px; border:2px solid var(--paper-raised);
+  }
+  .empty-state{text-align:center; padding:34px 16px; color:var(--ink-soft); font-size:14px;}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:var(--green-deep); color:#EFEAD9; padding:11px 18px; border-radius:10px;
+    font-size:13.5px; font-weight:500; box-shadow:0 8px 24px rgba(0,0,0,0.2);
+    opacity:0; transition:all 0.25s ease; pointer-events:none; z-index:50;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  .install-hint{
+    display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color:var(--ink-soft);
+    background:#F0EEE3; border:1px dashed var(--line); padding:11px 12px; border-radius:10px; margin-top:14px;
+  }
+  .footer-space{height:20px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand-row">
+    <div>
+      <h1>Bitácora Personal</h1>
+      <div class="tag">Registro diario de actividades</div>
+    </div>
+    <div class="day-badge" id="todayBadge">—</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card" id="settingsCard">
+    <h2><span class="num">1</span> Tus datos</h2>
+    <div id="settingsView"></div>
+    <button class="btn btn-ghost" id="editSettingsBtn" style="margin-top:12px;">Editar datos</button>
+    <div id="settingsForm" style="display:none;">
+      <label>Nombre completo</label>
+      <input type="text" id="fNombre" placeholder="Ej: Esteban Morales Aguilar">
+      <label>Perfil</label>
+      <input type="text" id="fPerfil" placeholder="Ej: Tecnólogo de Campo 00">
+      <label>Actividad asignada / supervisada por</label>
+      <input type="text" id="fSupervisor" placeholder="Ej: Jader Alonso">
+      <button class="btn btn-primary" id="saveSettingsBtn">Guardar datos</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span> Nueva actividad</h2>
+    <label>Fecha</label>
+    <input type="date" id="fFecha">
+
+    <label>Lugar</label>
+    <div class="seg" id="lugarSeg">
+      <button type="button" data-val="Sede" class="active">Sede</button>
+      <button type="button" data-val="Campo">Campo</button>
+    </div>
+
+    <label>Descripción de la actividad</label>
+    <textarea id="fDescripcion" placeholder="Describe la actividad realizada..."></textarea>
+
+    <label>Registro fotográfico (opcional, hasta 4 fotos)</label>
+    <div class="photo-row">
+      <label class="photo-btn" id="photoPickLabel" for="fFoto">📷 Adjuntar foto(s)</label>
+      <input type="file" id="fFoto" accept="image/*" multiple style="display:none;">
+    </div>
+    <div class="photo-pending" id="photoPendingList"></div>
+
+    <button class="btn btn-primary" id="addEntryBtn">＋ Agregar actividad</button>
+  </div>
+
+  <div class="month-nav">
+    <h2 id="monthLabel">—</h2>
+    <div class="month-nav-btns">
+      <button id="prevMonth">‹</button>
+      <button id="nextMonth">›</button>
+    </div>
+  </div>
+
+  <div class="entries" id="entriesList"></div>
+
+  <button class="btn btn-gold" id="exportBtn">⬇ Descargar Excel de este mes</button>
+  <button class="btn btn-ghost" id="exportAllBtn" style="width:100%;margin-top:8px;justify-content:center;">Descargar Excel — todos los registros</button>
+
+  <div class="install-hint">
+    📲 <div><b>Para usarla como app:</b> abre este enlace en Safari, toca el botón compartir y elige "Agregar a pantalla de inicio". Tus datos y fotos se guardan automáticamente en este dispositivo/cuenta.</div>
+  </div>
+
+  <div class="footer-space"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let config = { nombre:'', perfil:'', supervisor:'' };
+let entries = [];
+let currentMonth = new Date();
+currentMonth.setDate(1);
+let selectedLugar = 'Sede';
+let pendingPhotos = []; // [{ dataB64, mime, width, height }]
+const photoCache = {};
+
+function pad(n){return String(n).padStart(2,'0');}
+function isoToday(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;}
+function fmtMonth(d){return d.toLocaleDateString('es-ES',{month:'long',year:'numeric'});}
+function fmtDateDisplay(iso){
+  const [y,m,dd]=iso.split('-');
+  const meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  return `${dd} ${meses[parseInt(m,10)-1]} ${y}`;
+}
+function showToast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+function escapeHtml(s){
+  const d=document.createElement('div'); d.textContent=s; return d.innerHTML;
+}
+
+// ---------- storage (IndexedDB — works standalone in Safari, incl. Add to Home Screen) ----------
+const DB_NAME = 'bitacora_personal_db';
+const STORE_NAME = 'kv';
+let dbPromise = null;
+function openDB(){
+  if(dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject)=>{
+    if(!('indexedDB' in window)){ reject(new Error('IndexedDB no disponible')); return; }
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = ()=>{ req.result.createObjectStore(STORE_NAME); };
+    req.onsuccess = ()=> resolve(req.result);
+    req.onerror = ()=> reject(req.error);
+  });
+  return dbPromise;
+}
+function idbSet(key, value){
+  return openDB().then(db => new Promise((resolve, reject)=>{
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).put(value, key);
+    tx.oncomplete = ()=>resolve(true);
+    tx.onerror = ()=>reject(tx.error);
+  }));
+}
+function idbGet(key){
+  return openDB().then(db => new Promise((resolve, reject)=>{
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).get(key);
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = ()=>reject(req.error);
+  }));
+}
+function idbDelete(key){
+  return openDB().then(db => new Promise((resolve, reject)=>{
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).delete(key);
+    tx.oncomplete = ()=>resolve(true);
+    tx.onerror = ()=>reject(tx.error);
+  }));
+}
+
+async function loadData(){
+  try{ const c = await idbGet('config'); if(c) config = c; }catch(e){ console.warn('load config failed', e); }
+  try{ const e = await idbGet('entries'); if(e) entries = e; }catch(e){ console.warn('load entries failed', e); }
+  renderSettings();
+  renderEntries();
+}
+async function saveConfig(){
+  try{ await idbSet('config', config); }catch(e){ showToast('No se pudo guardar (revisa el navegador)'); }
+}
+async function saveEntries(){
+  try{ await idbSet('entries', entries); }catch(e){ showToast('No se pudo guardar (revisa el navegador)'); }
+}
+async function savePhoto(id, idx, dataB64, mime, width, height){
+  try{ await idbSet(`foto:${id}:${idx}`, {dataB64, mime, width, height}); }catch(e){ showToast('No se pudo guardar la foto'); }
+}
+async function getPhoto(id, idx){
+  const key = `foto:${id}:${idx}`;
+  if(photoCache[key]) return photoCache[key];
+  try{
+    const v = await idbGet(key);
+    if(v){ photoCache[key]=v; return v; }
+  }catch(e){}
+  return null;
+}
+async function deletePhotos(id, count){
+  for(let i=0;i<count;i++){
+    const key = `foto:${id}:${i}`;
+    try{ await idbDelete(key); }catch(e){}
+    delete photoCache[key];
+  }
+}
+
+// ---------- settings ----------
+function renderSettings(){
+  const hasData = config.nombre || config.perfil;
+  if(!hasData){
+    $('settingsView').innerHTML = `<div class="settings-summary">Aún no has guardado tus datos. Se usarán en cada actividad que registres.</div>`;
+    $('settingsForm').style.display='block';
+    $('editSettingsBtn').style.display='none';
+  } else {
+    $('settingsView').innerHTML = `<div class="settings-summary">
+      <b>${escapeHtml(config.nombre)||'—'}</b><br>
+      ${escapeHtml(config.perfil)||'—'}<br>
+      Supervisa: ${escapeHtml(config.supervisor)||'—'}
+    </div>`;
+    $('settingsForm').style.display='none';
+    $('editSettingsBtn').style.display='inline-flex';
+  }
+  $('fNombre').value=config.nombre||'';
+  $('fPerfil').value=config.perfil||'';
+  $('fSupervisor').value=config.supervisor||'';
+}
+$('editSettingsBtn').addEventListener('click',()=>{ $('settingsForm').style.display='block'; });
+$('saveSettingsBtn').addEventListener('click', async ()=>{
+  config = {
+    nombre: $('fNombre').value.trim(),
+    perfil: $('fPerfil').value.trim(),
+    supervisor: $('fSupervisor').value.trim()
+  };
+  await saveConfig();
+  renderSettings();
+  showToast('Datos guardados');
+});
+
+// ---------- lugar toggle ----------
+$('lugarSeg').addEventListener('click', (ev)=>{
+  const btn = ev.target.closest('button');
+  if(!btn) return;
+  selectedLugar = btn.dataset.val;
+  [...$('lugarSeg').children].forEach(b=>b.classList.toggle('active', b===btn));
+});
+
+// ---------- photo picker (multiple) ----------
+const MAX_PHOTOS = 4;
+
+function compressImage(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const maxDim = 700;
+        let {width, height} = img;
+        if(width > maxDim || height > maxDim){
+          if(width > height){ height = Math.round(height * maxDim/width); width = maxDim; }
+          else { width = Math.round(width * maxDim/height); height = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+        resolve({ dataUrl, mime:'image/jpeg', width, height });
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPendingPhotos(){
+  $('photoPendingList').innerHTML = pendingPhotos.map((p, i) => `
+    <div class="photo-pending-item">
+      <img src="data:${p.mime};base64,${p.dataB64}">
+      <button type="button" data-i="${i}">✕</button>
+    </div>
+  `).join('');
+}
+$('photoPendingList').addEventListener('click', (ev)=>{
+  const btn = ev.target.closest('button[data-i]');
+  if(!btn) return;
+  pendingPhotos.splice(parseInt(btn.dataset.i,10), 1);
+  renderPendingPhotos();
+});
+
+$('fFoto').addEventListener('change', async ()=>{
+  const files = Array.from($('fFoto').files || []);
+  $('fFoto').value = '';
+  if(!files.length) return;
+  const room = MAX_PHOTOS - pendingPhotos.length;
+  if(room <= 0){ showToast(`Máximo ${MAX_PHOTOS} fotos por actividad`); return; }
+  const toProcess = files.slice(0, room);
+  if(files.length > room){ showToast(`Solo se agregaron ${room} (máximo ${MAX_PHOTOS})`); }
+  for(const file of toProcess){
+    try{
+      const { dataUrl, width, height } = await compressImage(file);
+      pendingPhotos.push({ dataB64: dataUrl.split(',')[1], mime:'image/jpeg', width, height });
+    }catch(e){ showToast('No se pudo procesar una de las fotos'); }
+  }
+  renderPendingPhotos();
+});
+
+// ---------- entries ----------
+$('addEntryBtn').addEventListener('click', async ()=>{
+  const fecha = $('fFecha').value;
+  const descripcion = $('fDescripcion').value.trim();
+  if(!fecha){ showToast('Elige una fecha'); return; }
+  if(!descripcion){ showToast('Escribe una descripción'); return; }
+  if(!config.nombre){ showToast('Primero guarda tus datos arriba'); $('settingsForm').style.display='block'; return; }
+
+  const id = Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const fotoCount = pendingPhotos.length;
+  entries.push({ id, fecha, lugar: selectedLugar, descripcion, fotoCount });
+  entries.sort((a,b)=> a.fecha.localeCompare(b.fecha));
+  await saveEntries();
+  for(let i=0;i<fotoCount;i++){
+    const p = pendingPhotos[i];
+    await savePhoto(id, i, p.dataB64, p.mime, p.width, p.height);
+    photoCache[`foto:${id}:${i}`] = p;
+  }
+
+  $('fDescripcion').value='';
+  pendingPhotos = [];
+  renderPendingPhotos();
+
+  const [y,m] = fecha.split('-');
+  currentMonth = new Date(parseInt(y,10), parseInt(m,10)-1, 1);
+  renderEntries();
+  showToast('Actividad agregada');
+});
+
+async function deleteEntry(id){
+  const entry = entries.find(e=>e.id===id);
+  entries = entries.filter(e=>e.id!==id);
+  await saveEntries();
+  if(entry) await deletePhotos(id, entry.fotoCount||0);
+  renderEntries();
+  showToast('Actividad eliminada');
+}
+
+function monthKey(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}`;}
+
+async function renderEntries(){
+  $('monthLabel').textContent = fmtMonth(currentMonth).replace(/^\w/,c=>c.toUpperCase());
+  const key = monthKey(currentMonth);
+  const monthEntries = entries.filter(e=>e.fecha.startsWith(key));
+  const list = $('entriesList');
+  if(monthEntries.length===0){
+    list.innerHTML = `<div class="empty-state">Sin actividades registradas este mes.<br>Agrega la primera arriba ↑</div>`;
+    return;
+  }
+  list.innerHTML = monthEntries.map(e=>`
+    <div class="entry" id="entry-${e.id}">
+      <div class="entry-top">
+        <div class="entry-tags">
+          <span class="entry-date">${fmtDateDisplay(e.fecha)}</span>
+          <span class="entry-lugar">${escapeHtml(e.lugar)}</span>
+        </div>
+        <button class="btn-danger-ghost" onclick="deleteEntry('${e.id}')">Eliminar</button>
+      </div>
+      <div class="entry-body">
+        <div class="entry-desc">${escapeHtml(e.descripcion)}</div>
+        ${(e.fotoCount>0)?`<div class="entry-thumb-wrap"><img class="entry-thumb" id="thumb-${e.id}">${e.fotoCount>1?`<span class="entry-thumb-count">+${e.fotoCount-1}</span>`:''}</div>`:''}
+      </div>
+    </div>
+  `).join('');
+
+  monthEntries.filter(e=>e.fotoCount>0).forEach(async e=>{
+    const p = await getPhoto(e.id, 0);
+    const img = document.getElementById('thumb-'+e.id);
+    if(p && img) img.src = `data:${p.mime};base64,${p.dataB64}`;
+  });
+}
+
+$('prevMonth').addEventListener('click',()=>{ currentMonth.setMonth(currentMonth.getMonth()-1); renderEntries(); });
+$('nextMonth').addEventListener('click',()=>{ currentMonth.setMonth(currentMonth.getMonth()+1); renderEntries(); });
+
+// ---------- excel export (clones exact template format + embeds photos) ----------
+const TEMPLATE_B64 = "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";
+const STYLE = { A:3, B:3, C:3, D:4, E:5, F:6, G:6 };
+
+function escapeXml(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function toExcelSerial(iso){
+  const [y,m,d] = iso.split('-').map(Number);
+  return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/86400000);
+}
+
+async function buildXlsxBytes(rows, photoData){
+  // photoData: Map entryId -> array of { dataB64, mime, width, height }
+  const zip = await JSZip.loadAsync(TEMPLATE_B64, {base64:true});
+  let xml = await zip.file('xl/worksheets/sheet1.xml').async('text');
+
+  const THUMB_W = 60, THUMB_H = 45, GAP = 5, PAD = 6; // px — small grid fitted inside the cell
+  const photos = []; // { row, idx, ext, data, cx, cy, colOffPx, rowOffPx }
+  let picIdx = 1;
+
+  const rowsXml = rows.map((e,i)=>{
+    const r = 3+i;
+    const serial = toExcelSerial(e.fecha);
+    const photosForRow = photoData.get(e.id) || [];
+    let ht = '';
+    if(photosForRow.length){
+      photosForRow.forEach((p, j)=>{
+        const scale = Math.min(THUMB_W/p.width, THUMB_H/p.height, 1);
+        const w = Math.max(1, Math.round(p.width*scale));
+        const h = Math.max(1, Math.round(p.height*scale));
+        const col = j % 2, gridRow = Math.floor(j/2);
+        const colOffPx = PAD + col*(THUMB_W+GAP);
+        const rowOffPx = PAD + gridRow*(THUMB_H+GAP);
+        const ext = p.mime === 'image/png' ? 'png' : 'jpeg';
+        photos.push({
+          row:r, idx:picIdx, ext, data:p.dataB64,
+          cx: w*9525, cy: h*9525,
+          colOffEmu: colOffPx*9525, rowOffEmu: rowOffPx*9525
+        });
+        picIdx++;
+      });
+      const gridRows = Math.ceil(photosForRow.length/2);
+      const gridHeightPx = PAD*2 + gridRows*THUMB_H + (gridRows-1)*GAP;
+      const rowPt = Math.max(30, Math.round(gridHeightPx/1.333));
+      ht = ` ht="${rowPt}" customHeight="1"`;
+    }
+    return `<row r="${r}"${ht}>`+
+      `<c r="A${r}" s="${STYLE.A}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(config.nombre)}</t></is></c>`+
+      `<c r="B${r}" s="${STYLE.B}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(config.perfil)}</t></is></c>`+
+      `<c r="C${r}" s="${STYLE.C}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(e.lugar)}</t></is></c>`+
+      `<c r="D${r}" s="${STYLE.D}" t="n"><v>${serial}</v></c>`+
+      `<c r="E${r}" s="${STYLE.E}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(e.descripcion)}</t></is></c>`+
+      `<c r="F${r}" s="${STYLE.F}" t="n"></c>`+
+      `<c r="G${r}" s="${STYLE.G}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(config.supervisor)}</t></is></c>`+
+    `</row>`;
+  }).join('');
+
+  xml = xml.replace(/<row r="3"[^>]*>[\s\S]*?<\/row>/, rowsXml);
+  xml = xml.replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:G${2+rows.length}"/>`);
+
+  if(photos.length){
+    xml = xml.replace(
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">',
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    );
+    xml = xml.replace('</worksheet>', '<drawing r:id="rId1"/></worksheet>');
+
+    let anchors = '';
+    let drawingRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`;
+    photos.forEach(p=>{
+      zip.file(`xl/media/image${p.idx}.${p.ext}`, p.data, {base64:true});
+      drawingRels += `<Relationship Id="rId${p.idx}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image${p.idx}.${p.ext}"/>`;
+      anchors += `<xdr:oneCellAnchor>`+
+        `<xdr:from><xdr:col>5</xdr:col><xdr:colOff>${p.colOffEmu}</xdr:colOff><xdr:row>${p.row-1}</xdr:row><xdr:rowOff>${p.rowOffEmu}</xdr:rowOff></xdr:from>`+
+        `<xdr:ext cx="${p.cx}" cy="${p.cy}"/>`+
+        `<xdr:pic>`+
+          `<xdr:nvPicPr><xdr:cNvPr id="${p.idx+1}" name="Picture ${p.idx}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>`+
+          `<xdr:blipFill><a:blip r:embed="rId${p.idx}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>`+
+          `<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${p.cx}" cy="${p.cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>`+
+        `</xdr:pic>`+
+        `<xdr:clientData/>`+
+      `</xdr:oneCellAnchor>`;
+    });
+    drawingRels += `</Relationships>`;
+    const drawingXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${anchors}</xdr:wsDr>`;
+
+    zip.file('xl/drawings/drawing1.xml', drawingXml);
+    zip.file('xl/drawings/_rels/drawing1.xml.rels', drawingRels);
+    zip.file('xl/worksheets/_rels/sheet1.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>`);
+
+    let ct = await zip.file('[Content_Types].xml').async('text');
+    if(!ct.includes('Extension="png"')) ct = ct.replace('</Types>', '<Default Extension="png" ContentType="image/png"/></Types>');
+    if(!ct.includes('Extension="jpeg"')) ct = ct.replace('</Types>', '<Default Extension="jpeg" ContentType="image/jpeg"/></Types>');
+    ct = ct.replace('</Types>', '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>');
+    zip.file('[Content_Types].xml', ct);
+  }
+
+  zip.file('xl/worksheets/sheet1.xml', xml);
+  return zip.generateAsync({ type:'uint8array' });
+}
+
+async function triggerDownload(blob, filename, mime){
+  if(navigator.canShare && navigator.share){
+    try{
+      const file = new File([blob], filename, {type: mime});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title: filename});
+        return;
+      }
+    }catch(e){ /* fall through to normal anchor download */ }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+}
+
+async function exportBitacora(rows, baseName){
+  if(!config.nombre){ showToast('Primero guarda tus datos'); return; }
+  if(rows.length===0){ showToast('No hay actividades para exportar'); return; }
+
+  showToast('Preparando descarga...');
+  try{
+    const photoData = new Map();
+    for(const e of rows){
+      const count = e.fotoCount || 0;
+      if(count > 0){
+        const list = [];
+        for(let i=0;i<count;i++){
+          const p = await getPhoto(e.id, i);
+          if(p && p.dataB64 && p.width && p.height) list.push(p);
+        }
+        if(list.length) photoData.set(e.id, list);
+      }
+    }
+
+    const xlsxBytes = await buildXlsxBytes(rows, photoData);
+    const blob = new Blob([xlsxBytes], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    await triggerDownload(blob, `${baseName}.xlsx`, blob.type);
+  }catch(err){
+    console.error(err);
+    showToast('Ocurrió un error al generar el Excel');
+  }
+}
+
+$('exportBtn').addEventListener('click',()=>{
+  const key = monthKey(currentMonth);
+  const rows = entries.filter(e=>e.fecha.startsWith(key));
+  exportBitacora(rows, `Bitacora_${fmtMonth(currentMonth).replace(/\s/g,'_')}`);
+});
+$('exportAllBtn').addEventListener('click',()=>{
+  exportBitacora(entries, `Bitacora_completa`);
+});
+
+// ---------- init ----------
+$('fFecha').value = isoToday();
+$('todayBadge').textContent = fmtDateDisplay(isoToday());
+loadData();
+
+// ---------- PWA: registro de service worker (requisito para poder instalar la app) ----------
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(err=>console.warn('SW no registrado:', err));
+  });
+}
+</script>
+</body>
+</html>

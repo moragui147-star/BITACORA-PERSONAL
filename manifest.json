@@ -1,0 +1,18 @@
+{
+  "name": "Bitácora Personal",
+  "short_name": "Bitácora",
+  "description": "Registro de actividades diarias con exportación a Excel",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F4EE",
+  "theme_color": "#2E3F2A",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAE+klEQVR4nO3dP5LURhjGYQ3lI/gUBKQON3RMwA3sK/gQXMG+gQPHDjd0ugGn8B1wYEQNy/zRSC1199vPE1EF7KqGHx+fNL3LaWrEu6e3n2tfA+u9PH861b6GaZqmahch4Gy1Aj/0k4p4TEfGvfsnEjHn9o57tw8uZG7ZK+ziH1TIPKJ02G9KfjAx86jSzRT52yFkSigxrTdPaDFTSomWNgUtZkrb2tSqES9kjrBmBXl4QouZo6xp7aGgxczRHm1ucdBippZH2iv6HBpqWxS06UxtSxu8G7SYacWSFm8GLWZac69JOzRRrgZtOtOqW21eDFrMtO5ao1YOonwXtOlMLy61akIT5ZugTWd687pZE5oogibK16CtG/TqvF0TmiiCJsqbabJu0L+5YROaKIImiqCJckrcn5///Kv2JXTj6cP72pdQVFTQQl4vJeyYlUPM26S8fhFBp/xh1JbwOnYfdMIfQkt6fz27Drr3F79VPb+uXQcNr3UbdM9TpAe9vr7dBg2XCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJooP9S+gKOlfDHoI3o9CrqGCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vp2HjqbCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vp2HjqbCU0UQRNF0EQRNFGGuykc6QZpRCY0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETZTh3vru+Ty0t+3vM6GJImiiCJoogibKcDeFbqyyDRf06P7549e7v+anX34/4Er2cXr39PZz7YtYw6RdbknE1/z2978Fr2R/JnSoLRGf+/jzj19/3EPcbgoDlYr5tfO4W2VCB9kr5HNz1K1OaxM6xBExn2t1Wgs6wNExz1qMWtCdqxXzrLWoBd2x2jHPWopa0J1qJeZZK1ELmiiC7lBr03nWwpQWdGdajXlWO2pvrAzq0gGk1v+yLCHowdw6STf/XM9hO23XkS2hrTkS2uMpPTv0ANaeb+7xXLSgiSLoTqz953/rlF37+2s97RA0UQQdrNQO3NMuLWiiCJoogiaKoIki6GCl3sLu6a1wQRNF0J1Y++hs63Rd+/ud5YACBD2AtVO2p9151u3x0WlyhHSNJavL1s9R87sqOeA/mDlWX7HSoKcP74ec0iUkxHtJ9zt0z/9N2xqtHxSq/U0cuw96mkTditoxT1NI0NM0XtRcdpqmaer5Scclo+zVLe3BLUznl+dPp65vCq8ZaVrX/sYu09RGzLOYlWNUtWOq/flfE3SAWlG1FvM0fQn65fnTqfaFsM3RcbUW89xw5A49qjmyPffq1kJ+zcoRaK/oWo95mr48tpulPb7jf1smdg8Rn6/MVo4BnEe5JO4eIr5G0IPpOdYlvtmhPe2gN6+bdVNIlO+CNqXpxaVWTWiiXAzalKZ11xq9OqFFTatutWnlIMrNoE1pWnOvybsTWtS0YkmLi1YOUVPb0gbt0ERZHLQpTS2PtPfQhBY1R3u0uYdXDlFzlDWtbYrTFwSwhy1Dc9NNoWlNaVub2vyUQ9SUUqKlojFaQVij5FAs+hzatOZRpZvZLUDTmlv2Gn67T1Rhc27vf8UPXRHEPaYjV9FqO6+4s9W6n2rmJk7gfWvlgcB/3LWGUe1sJCkAAAAASUVORK5CYII=",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
